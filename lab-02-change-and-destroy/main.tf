@@ -37,11 +37,13 @@ resource "random_id" "suffix" {
 # and team owns it.
 # ----------------------------------------------------
 resource "aws_s3_bucket" "shopsmart_uploads" {
-  bucket = "shopsmart-uploads-${random_id.suffix.hex}"
+  bucket        = "shopsmart-archive-${random_id.suffix.hex}"
+  force_destroy = true
 
   tags = {
     Environment = "lab"
     Team        = "platform"
+    ManagedBy   = "terraform"
   }
 }
 
